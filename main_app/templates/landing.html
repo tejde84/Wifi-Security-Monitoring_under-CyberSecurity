@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WiFi Security Monitor - Protect Your Network</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --dark-color: #1e293b;
+            --light-color: #f8fafc;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.9)), 
+                        url('https://image-static.collegedunia.com/public/college_data/images/campusimage/1420434320sj1.JPG');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--light-color);
+        }
+        
+        .hero-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            margin: 2rem auto;
+            overflow: hidden;
+            color: var(--dark-color);
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: none;
+            transition: all 0.3s ease;
+            height: 100%;
+            color: var(--dark-color);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+        }
+        
+        .btn-outline-primary {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 10px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+        
+        .btn-outline-primary:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline-light {
+            border: 2px solid var(--light-color);
+            color: var(--light-color);
+            border-radius: 10px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+        
+        .btn-outline-light:hover {
+            background: var(--light-color);
+            color: var(--dark-color);
+            transform: translateY(-2px);
+        }
+        
+        .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover .icon-wrapper {
+            transform: scale(1.1);
+        }
+        
+        .icon-wrapper i {
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .nav-blur {
+            background: rgba(30, 41, 59, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+        }
+        
+        .team-member {
+            text-align: center;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            color: var(--dark-color);
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .team-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1rem;
+            border: 5px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        .team-member:hover .team-img {
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+        }
+        
+        .step-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            color: var(--dark-color);
+        }
+        
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .footer {
+            background: rgba(15, 23, 42, 0.95);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 3rem;
+            color: white;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+        
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .dark-section {
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: white !important;
+        }
+        
+        .navbar-brand {
+            color: white !important;
+        }
+        
+        .text-muted {
+            color: #64748b !important;
+        }
+        
+        .bg-light-custom {
+            background: rgba(248, 250, 252, 0.1) !important;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark nav-blur fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="#">
+                <i class="fas fa-shield-alt me-2"></i>
+                WiFi Security Monitor
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item mx-2">
+                        <a class="nav-link fw-medium" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link fw-medium" href="#how-it-works">How It Works</a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link fw-medium" href="#team">Our Team</a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a href="{{ url_for('login') }}" class="btn btn-outline-light me-2">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('register') }}" class="btn btn-primary">Register</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header/Hero Section -->
+    <section class="pt-5 mt-5">
+        <div class="container">
+            <div class="hero-section">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 p-5">
+                        <h1 class="display-4 fw-bold mb-4">
+                            Protect Your Network with <span class="gradient-text">Real-Time</span> Monitoring
+                        </h1>
+                        <p class="lead mb-4 fs-5">
+                            Advanced WiFi security monitoring system that detects connected devices, 
+                            identifies potential threats, and protects your network from active and passive attacks.
+                        </p>
+                        <div class="d-flex gap-3 flex-wrap">
+                            <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">
+                                <i class="fas fa-rocket me-2"></i>Get Started Free
+                            </a>
+                            <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg">
+                                <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                            </a>
+                        </div>
+                        <div class="mt-4 d-flex align-items-center">
+                            <div class="me-3">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                            </div>
+                            <span class="text-muted">Rated 4.9/5 by security experts</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 p-0 position-relative">
+                        <div class="bg-primary text-white p-5 h-100" style="border-radius: 0 20px 20px 0;">
+                            <div class="text-center floating-animation">
+                                <i class="fas fa-network-wired fa-6x mb-4 opacity-75"></i>
+                                <h3>Real-Time Network Security</h3>
+                                <p class="opacity-75">Monitor your WiFi network 24/7 with advanced threat detection</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-5 mt-5">
+        <div class="container">
+            <h2 class="text-center fw-bold section-title">How It Works</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h4 class="fw-bold mb-3">Register & Setup</h4>
+                        <p class="text-muted">
+                            Create your account in seconds and connect your WiFi network to our monitoring system.
+                        </p>
+                        <div class="mt-3">
+                            <i class="fas fa-user-plus fa-2x text-primary"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h4 class="fw-bold mb-3">Real-Time Monitoring</h4>
+                        <p class="text-muted">
+                            Our system continuously scans your network for connected devices and suspicious activities.
+                        </p>
+                        <div class="mt-3">
+                            <i class="fas fa-radar-dish fa-2x text-primary"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h4 class="fw-bold mb-3">Get Alerts & Reports</h4>
+                        <p class="text-muted">
+                            Receive instant notifications about security threats and detailed activity reports.
+                        </p>
+                        <div class="mt-3">
+                            <i class="fas fa-bell fa-2x text-primary"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5 mt-5">
+        <div class="container">
+            <h2 class="text-center fw-bold section-title">Powerful Features</h2>
+            <div class="row mt-5">
+                <div class="col-md-4">
+                    <div class="feature-card text-center">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h4 class="fw-bold">Real-Time Monitoring</h4>
+                        <p class="text-muted">
+                            Live tracking of all connected devices on your WiFi network with instant updates and alerts.
+                        </p>
+                        <a href="#" class="btn btn-sm btn-outline-primary mt-3">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card text-center">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4 class="fw-bold">Attack Detection</h4>
+                        <p class="text-muted">
+                            Advanced detection of both active and passive network attacks with detailed security alerts.
+                        </p>
+                        <a href="#" class="btn btn-sm btn-outline-primary mt-3">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card text-center">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4 class="fw-bold">Network Analytics</h4>
+                        <p class="text-muted">
+                            Comprehensive network traffic analysis with real-time graphs and performance metrics.
+                        </p>
+                        <a href="#" class="btn btn-sm btn-outline-primary mt-3">Learn More</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Features -->
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <div class="d-flex align-items-start">
+                            <div class="icon-wrapper me-4" style="width: 60px; height: 60px;">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold">Instant Alerts</h4>
+                                <p class="text-muted mb-0">
+                                    Get immediate notifications for suspicious activities, new device connections, 
+                                    and potential security threats on your network.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <div class="d-flex align-items-start">
+                            <div class="icon-wrapper me-4" style="width: 60px; height: 60px;">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold">User Management</h4>
+                                <p class="text-muted mb-0">
+                                    Secure user authentication system with role-based access and personalized dashboards.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-5 mt-5">
+        <div class="container">
+            <h2 class="text-center fw-bold section-title">Meet Our Team</h2>
+            <p class="text-center text-light mb-5">The talented professionals behind WiFi Security Monitor</p>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="team-member">
+                        <img src="C:\Users\tejas\Downloads\IMG_20240219_183618.jpg" 
+                             alt="Alex Johnson" class="team-img">
+                        <h5 class="fw-bold">Alex Johnson</h5>
+                        <p class="text-primary mb-2">Security Lead</p>
+                        <p class="text-muted small">10+ years in network security and threat detection systems.</p>
+                        <div class="mt-3">
+                            <a href="#" class="text-primary me-2"><i class="fab fa-linkedin fa-lg"></i></a>
+                            <a href="#" class="text-primary me-2"><i class="fab fa-twitter fa-lg"></i></a>
+                            <a href="#" class="text-primary"><i class="fab fa-github fa-lg"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="team-member">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" 
+                             alt="Sarah Chen" class="team-img">
+                        <h5 class="fw-bold">Sarah Chen</h5>
+                        <p class="text-primary mb-2">Full Stack Developer</p>
+                        <p class="text-muted small">Expert in building scalable web applications and real-time systems.</p>
+                        <div class="mt-3">
+                            <a href="#" class="text-primary me-2"><i class="fab fa-linkedin fa-lg"></i></a>
+                            <a href="#" class="text-primary me-2"><i class="fab fa-twitter fa-lg"></i></a>
+                            <a href="#" class="text-primary"><i class="fab fa-github fa-lg"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="team-member">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" 
+                             alt="Michael Rodriguez" class="team-img">
+                        <h5 class="fw-bold">Michael Rodriguez</h5>
+                        <p class="text-primary mb-2">Data Scientist</p>
+                        <p class="text-muted small">Specializes in machine learning algorithms for anomaly detection.</p>
+                        <div class="mt-3">
+                            <a href="#" class="text-primary me-2"><i class="fab fa-linkedin fa-lg"></i></a>
+                            <a href="#" class="text-primary me-2"><i class="fab fa-twitter fa-lg"></i></a>
+                            <a href="#" class="text-primary"><i class="fab fa-github fa-lg"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="team-member">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" 
+                             alt="Emily Watson" class="team-img">
+                        <h5 class="fw-bold">Emily Watson</h5>
+                        <p class="text-primary mb-2">UX/UI Designer</p>
+                        <p class="text-muted small">Creates intuitive and beautiful interfaces for complex security data.</p>
+                        <div class="mt-3">
+                            <a href="#" class="text-primary me-2"><i class="fab fa-linkedin fa-lg"></i></a>
+                            <a href="#" class="text-primary me-2"><i class="fab fa-twitter fa-lg"></i></a>
+                            <a href="#" class="text-primary"><i class="fab fa-github fa-lg"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 mt-5">
+        <div class="container">
+            <div class="dark-section text-center">
+                <h2 class="mb-3 fw-bold">Ready to Secure Your Network?</h2>
+                <p class="lead mb-4">Join thousands of users protecting their WiFi networks with our advanced monitoring system.</p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-user-plus me-2"></i>Create Account
+                    </a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-sign-in-alt me-2"></i>Login to Dashboard
+                    </a>
+                </div>
+                <p class="text-light mt-3 small">No credit card required. Free 14-day trial.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-shield-alt me-2"></i>WiFi Security Monitor
+                    </h5>
+                    <p class="text-light opacity-75">
+                        Advanced network security monitoring to protect your WiFi from threats and unauthorized access.
+                    </p>
+                    <div class="mt-3">
+                        <a href="#" class="text-light me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-linkedin fa-lg"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-github fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="fw-bold mb-3">Product</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-light opacity-75 text-decoration-none">Features</a></li>
+                        <li class="mb-2"><a href="#" class="text-light opacity-75 text-decoration-none">Pricing</a></li>
+                        <li class="mb-2"><a href="#" class="text-light opacity-75 text-decoration-none">API</a></li>
+                        <li class="mb-2"><a href="#" class="text-light opacity-75 text-decoration-none">Documentation</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="fw-bold mb-3">Company</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-light opacity-75 text-decoration-none">About</a></li>
+                        <li class="mb-2"><a href="#" class="text-light opacity-75 text-decoration-none">Blog</a></li>
+                        <li class="mb-2"><a href="#" class="text-light opacity-75 text-decoration-none">Careers</a></li>
+                        <li class="mb-2"><a href="#" class="text-light opacity-75 text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-3">Subscribe to our newsletter</h5>
+                    <p class="text-light opacity-75 mb-3">Get the latest updates on security threats and product features.</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Your email address">
+                        <button class="btn btn-primary" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 bg-light opacity-25">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-light opacity-75 mb-0">© 2023 WiFi Security Monitor. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-light opacity-75 text-decoration-none me-3">Privacy Policy</a>
+                    <a href="#" class="text-light opacity-75 text-decoration-none">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="position-fixed top-0 end-0 p-3" style="z-index: 1050">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Smooth Scroll -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
